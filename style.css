@@ -189,16 +189,9 @@ body.dark .item:hover{
   gap:10px;
 }
 
-.badge.black{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    padding:6px 14px;
-    border-radius:999px;
-    background:#2d3436 !important;
-    color:#ffffff !important;
-    font-size:13px;
-    font-weight:600;
+.badge.preorder{
+    background:linear-gradient(135deg,#111827,#374151);
+    color:#fff;
 }
 
 .badge{
