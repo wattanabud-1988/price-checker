@@ -9,39 +9,47 @@ fetch("https://script.google.com/macros/s/AKfycbyAUY3cLzJCaHU5Ect7DuH0MUrCmQgyew
 
 function show(data){
 
-let html="";
+    const result=document.getElementById("result");
 
-data.forEach(p=>{
+    if(data.length==0){
 
-html+=`
+        result.innerHTML="";
 
-<tr>
+        return;
 
-<td>${p.name}</td>
+    }
 
-<td>${p.sku}</td>
+    let p=data[0];
 
-<td>${p.cost_thb}</td>
+    result.innerHTML=`
 
-<td>${p.cost_cny}</td>
+    <div class="card">
 
-<td>${p.distro}</td>
+        <div class="name">${p.name}</div>
 
-<td>${p.diamond}</td>
+        <div class="sku">SKU : ${p.sku}</div>
 
-<td>${p.platinum}</td>
+        <div class="row"><span>ทุน (บาท)</span><b>${p.cost_thb}</b></div>
 
-<td>${p.gold}</td>
+        <div class="row"><span>ทุน (หยวน)</span><b>${p.cost_cny}</b></div>
 
-<td>${p.dropship}</td>
+        <div class="row"><span>Distro</span><b>${p.distro}</b></div>
 
-<td>${p.retail}</td>
+        <div class="row"><span>Diamond</span><b>${p.diamond}</b></div>
 
-</tr>
+        <div class="row"><span>Platinum</span><b>${p.platinum}</b></div>
 
-`;
+        <div class="row"><span>Gold</span><b>${p.gold}</b></div>
 
-});
+        <div class="row"><span>Dropship</span><b>${p.dropship}</b></div>
+
+        <div class="row"><span>Retail</span><b>${p.retail}</b></div>
+
+    </div>
+
+    `;
+
+}
 
 document.getElementById("table").innerHTML=html;
 
