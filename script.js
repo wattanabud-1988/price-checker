@@ -260,4 +260,33 @@ function copyRetail(){
 
 }
 
-console.log("VERSION 3.2");
+// =============================
+// Dark Mode
+// =============================
+
+const themeBtn = document.getElementById("themeBtn");
+
+// โหลด Theme ที่เคยเลือก
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+    themeBtn.textContent = "☀️";
+} else {
+    themeBtn.textContent = "🌙";
+}
+
+// สลับ Theme
+themeBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+    if (document.body.classList.contains("dark")) {
+        localStorage.setItem("theme", "dark");
+        themeBtn.textContent = "☀️";
+    } else {
+        localStorage.setItem("theme", "light");
+        themeBtn.textContent = "🌙";
+    }
+
+});
