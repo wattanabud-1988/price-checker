@@ -189,6 +189,11 @@ body.dark .item:hover{
   gap:10px;
 }
 
+.badge.black{
+    background:#2d3436;
+    color:#fff;
+}
+
 .badge{
   padding:4px 10px;
   border-radius:999px;
