@@ -1,92 +1,130 @@
+// =============================
+// Price Checker v3
+// EP3.1
+// =============================
 
-const API_URL="https://script.google.com/macros/s/AKfycbyAUY3cLzJCaHU5Ect7DuH0MUrCmQgyewTehvlu783RLEBJ-D9Hol2KcqvwXnNG4mtpNg/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbyAUY3cLzJCaHU5Ect7DuH0MUrCmQgyewTehvlu783RLEBJ-D9Hol2KcqvwXnNG4mtpNg/exec";
 
-let products=[];
+let products = [];
+let currentProduct = null;
 
-function loadData(){
+const search = document.getElementById("search");
+const suggestions = document.getElementById("suggestions");
+const content = document.getElementById("content");
 
-fetch(API_URL)
+// โหลดข้อมูลจาก Google Sheets
+async function loadProducts() {
 
-.then(r=>r.json())
+    try {
 
-.then(data=>{
+        const res = await fetch(API_URL);
 
-products=data;
+        products = await res.json();
 
-});
+        console.log("โหลดข้อมูลสำเร็จ", products);
+
+    } catch (err) {
+
+        console.error(err);
+
+        content.innerHTML = `
+            <div class="empty">
+                โหลดข้อมูลไม่สำเร็จ
+            </div>
+        `;
+
+    }
 
 }
 
-loadData();
+// ค้นหา
+function searchProducts(keyword) {
 
-setInterval(loadData,30000);
+    keyword = keyword.toLowerCase().trim();
 
-const search=document.getElementById("search");
+    if (keyword === "") {
+
+        suggestions.style.display = "none";
+
+        content.innerHTML = `
+            <div class="welcome">
+                <h2>ยินดีต้อนรับ</h2>
+                <p>พิมพ์ SKU หรือชื่อสินค้าเพื่อค้นหา</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+    const result = products.filter(item =>
+
+        String(item.name).toLowerCase().includes(keyword) ||
+
+        String(item.sku).toLowerCase().includes(keyword)
+
+    );
+
+    showSuggestions(result);
+
+}
+
+// แสดงรายการค้นหา
+function showSuggestions(data){
+
+    if(data.length===0){
+
+        suggestions.style.display="none";
+
+        content.innerHTML=`
+            <div class="empty">
+                ไม่พบสินค้า
+            </div>
+        `;
+
+        return;
+
+    }
+
+    suggestions.style.display="block";
+
+    suggestions.innerHTML="";
+
+    data.slice(0,8).forEach(item=>{
+
+        const div=document.createElement("div");
+
+        div.className="item";
+
+        div.innerHTML=`
+            <strong>${item.name}</strong>
+            <br>
+            <small>SKU : ${item.sku}</small>
+        `;
+
+        div.onclick=()=>{
+
+            suggestions.style.display="none";
+
+            search.value=item.name;
+
+            currentProduct=item;
+
+            renderProduct(item);
+
+        };
+
+        suggestions.appendChild(div);
+
+    });
+
+}
 
 search.addEventListener("input",function(){
 
-let keyword=this.value.trim().toLowerCase();
-
-if(keyword==""){
-
-document.getElementById("result").innerHTML=
-
-'<div class="empty">พิมพ์ชื่อสินค้า หรือ SKU เพื่อค้นหา</div>';
-
-return;
-
-}
-
-let p=products.find(item=>
-
-item.name.toLowerCase().includes(keyword)
-
-||
-
-item.sku.toLowerCase().includes(keyword)
-
-);
-
-if(!p){
-
-document.getElementById("result").innerHTML=
-
-'<div class="empty">ไม่พบสินค้า</div>';
-
-return;
-
-}
-
-document.getElementById("result").innerHTML=`
-
-<div class="card">
-
-<div class="name">${p.name}</div>
-
-<div class="sku">SKU : ${p.sku}</div>
-
-<div class="row"><span>ทุน (บาท)</span><strong>${p.cost_thb}</strong></div>
-
-<div class="row"><span>ทุน (หยวน)</span><strong>${p.cost_cny}</strong></div>
-
-<div class="row"><span><span class="tag distro">Distro</span></span><strong>${p.distro}</strong></div>
-
-<div class="row"><span><span class="tag diamond">Diamond</span></span><strong>${p.diamond}</strong></div>
-
-<div class="row"><span><span class="tag platinum">Platinum</span></span><strong>${p.platinum}</strong></div>
-
-<div class="row"><span><span class="tag gold">Gold</span></span><strong>${p.gold}</strong></div>
-
-<div class="row"><span><span class="tag drop">Dropship</span></span><strong>${p.dropship}</strong></div>
-
-<div class="row"><span><span class="tag retail">Retail</span></span><strong>${p.retail}</strong></div>
-
-</div>
-
-`;
+    searchProducts(this.value);
 
 });
 
-document.getElementById("result").innerHTML=
-
-'<div class="empty">พิมพ์ชื่อสินค้า หรือ SKU เพื่อค้นหา</div>';
+// โหลดข้อมูลครั้งแรก
+loadProducts();
