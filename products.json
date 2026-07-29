@@ -1,0 +1,26 @@
+[
+  {
+    "name":"Vapcell F12",
+    "sku":"F12",
+    "cost_thb":95,
+    "cost_cny":19.5,
+    "distro":120,
+    "diamond":125,
+    "platinum":130,
+    "gold":135,
+    "dropship":145,
+    "retail":160
+  },
+  {
+    "name":"Vapcell N40",
+    "sku":"N40",
+    "cost_thb":130,
+    "cost_cny":27,
+    "distro":160,
+    "diamond":165,
+    "platinum":170,
+    "gold":175,
+    "dropship":185,
+    "retail":199
+  }
+]
