@@ -207,7 +207,7 @@ function renderProduct(p){
 
            <div class="row">
     <div class="label">
-        <span class="badge black">Pre-Order</span>
+        <span class="badge preorder">Pre-Order</span>
     </div>
     <div class="value">${p.preorder}</div>
 </div>
