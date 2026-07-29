@@ -1,16 +1,4 @@
-let products=[];
 
-fetch("products.json")
-
-.then(r=>r.json())
-
-.then(data=>{
-
-products=data;
-
-show(data);
-
-});
 
 fetch("https://script.google.com/macros/s/AKfycbyAUY3cLzJCaHU5Ect7DuH0MUrCmQgyewTehvlu783RLEBJ-D9Hol2KcqvwXnNG4mtpNg/exec")
   .then(res => res.json())
