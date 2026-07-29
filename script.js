@@ -1,82 +1,92 @@
 
+const API_URL="https://script.google.com/macros/s/AKfycbyAUY3cLzJCaHU5Ect7DuH0MUrCmQgyewTehvlu783RLEBJ-D9Hol2KcqvwXnNG4mtpNg/exec";
 
-fetch("https://script.google.com/macros/s/AKfycbyAUY3cLzJCaHU5Ect7DuH0MUrCmQgyewTehvlu783RLEBJ-D9Hol2KcqvwXnNG4mtpNg/exec")
-  .then(res => res.json())
-  .then(data => {
-      console.log(data);
-      show(data);
-  });
+let products=[];
 
-function show(data){
+function loadData(){
 
-    const result=document.getElementById("result");
+fetch(API_URL)
 
-    if(data.length==0){
+.then(r=>r.json())
 
-        result.innerHTML="";
+.then(data=>{
 
-        return;
-
-    }
-
-    let p=data[0];
-
-    result.innerHTML=`
-
-    <div class="card">
-
-        <div class="name">${p.name}</div>
-
-        <div class="sku">SKU : ${p.sku}</div>
-
-        <div class="row"><span>ทุน (บาท)</span><b>${p.cost_thb}</b></div>
-
-        <div class="row"><span>ทุน (หยวน)</span><b>${p.cost_cny}</b></div>
-
-        <div class="row"><span>Distro</span><b>${p.distro}</b></div>
-
-        <div class="row"><span>Diamond</span><b>${p.diamond}</b></div>
-
-        <div class="row"><span>Platinum</span><b>${p.platinum}</b></div>
-
-        <div class="row"><span>Gold</span><b>${p.gold}</b></div>
-
-        <div class="row"><span>Dropship</span><b>${p.dropship}</b></div>
-
-        <div class="row"><span>Retail</span><b>${p.retail}</b></div>
-
-    </div>
-
-    `;
-
-}
-
-document.getElementById("table").innerHTML=html;
-
-}
-
-document.getElementById("search").addEventListener("input",function(){
-
-    let keyword=this.value.trim().toLowerCase();
-
-    if(keyword==""){
-
-        document.getElementById("result").innerHTML="";
-
-        return;
-
-    }
-
-    let result=products.filter(p=>
-
-        p.name.toLowerCase().includes(keyword) ||
-
-        p.sku.toLowerCase().includes(keyword)
-
-    );
-
-    show(result);
+products=data;
 
 });
 
+}
+
+loadData();
+
+setInterval(loadData,30000);
+
+const search=document.getElementById("search");
+
+search.addEventListener("input",function(){
+
+let keyword=this.value.trim().toLowerCase();
+
+if(keyword==""){
+
+document.getElementById("result").innerHTML=
+
+'<div class="empty">พิมพ์ชื่อสินค้า หรือ SKU เพื่อค้นหา</div>';
+
+return;
+
+}
+
+let p=products.find(item=>
+
+item.name.toLowerCase().includes(keyword)
+
+||
+
+item.sku.toLowerCase().includes(keyword)
+
+);
+
+if(!p){
+
+document.getElementById("result").innerHTML=
+
+'<div class="empty">ไม่พบสินค้า</div>';
+
+return;
+
+}
+
+document.getElementById("result").innerHTML=`
+
+<div class="card">
+
+<div class="name">${p.name}</div>
+
+<div class="sku">SKU : ${p.sku}</div>
+
+<div class="row"><span>ทุน (บาท)</span><strong>${p.cost_thb}</strong></div>
+
+<div class="row"><span>ทุน (หยวน)</span><strong>${p.cost_cny}</strong></div>
+
+<div class="row"><span><span class="tag distro">Distro</span></span><strong>${p.distro}</strong></div>
+
+<div class="row"><span><span class="tag diamond">Diamond</span></span><strong>${p.diamond}</strong></div>
+
+<div class="row"><span><span class="tag platinum">Platinum</span></span><strong>${p.platinum}</strong></div>
+
+<div class="row"><span><span class="tag gold">Gold</span></span><strong>${p.gold}</strong></div>
+
+<div class="row"><span><span class="tag drop">Dropship</span></span><strong>${p.dropship}</strong></div>
+
+<div class="row"><span><span class="tag retail">Retail</span></span><strong>${p.retail}</strong></div>
+
+</div>
+
+`;
+
 });
+
+document.getElementById("result").innerHTML=
+
+'<div class="empty">พิมพ์ชื่อสินค้า หรือ SKU เพื่อค้นหา</div>';
