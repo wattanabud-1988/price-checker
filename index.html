@@ -1,34 +1,109 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
 
 <title>Price Checker</title>
 
-<link rel="stylesheet" href="style.css">
+<link
+href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="style.css">
 
 </head>
 
 <body>
 
-<div class="container">
+<div class="background"></div>
 
-    <h1>Price Checker</h1>
+<div class="app">
 
-    <p>ค้นหาราคาสินค้า</p>
+<header>
 
-    <input
-        id="search"
-        type="text"
-        placeholder="🔍 ค้นหาชื่อสินค้า หรือ SKU">
+<div>
 
-    <div id="result"></div>
+<h1>
+
+🔋 Price Checker
+
+</h1>
+
+<p>
+
+ค้นหาราคาสินค้า
+
+</p>
+
+</div>
+
+<button
+id="themeBtn">
+
+🌙
+
+</button>
+
+</header>
+
+<section
+class="searchBox">
+
+<input
+
+id="search"
+
+type="text"
+
+autocomplete="off"
+
+placeholder="ค้นหาชื่อสินค้า หรือ SKU">
+
+<div
+
+id="suggestions"
+
+class="suggestions">
+
+</div>
+
+</section>
+
+<section
+
+id="content">
+
+<div
+class="welcome">
+
+<h2>
+
+ยินดีต้อนรับ
+
+</h2>
+
+<p>
+
+พิมพ์ SKU หรือชื่อสินค้าเพื่อค้นหา
+
+</p>
+
+</div>
+
+</section>
 
 </div>
 
 <script src="script.js"></script>
 
 </body>
+
 </html>
