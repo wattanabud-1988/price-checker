@@ -55,16 +55,28 @@ document.getElementById("table").innerHTML=html;
 
 }
 
-document.getElementById("search").addEventListener("keyup",e=>{
+document.getElementById("search").addEventListener("input",function(){
 
-const text=e.target.value.toLowerCase();
+    let keyword=this.value.trim().toLowerCase();
 
-show(products.filter(p=>
+    if(keyword==""){
 
-p.name.toLowerCase().includes(text)||
+        document.getElementById("result").innerHTML="";
 
-p.sku.toLowerCase().includes(text)
+        return;
 
-));
+    }
+
+    let result=products.filter(p=>
+
+        p.name.toLowerCase().includes(keyword) ||
+
+        p.sku.toLowerCase().includes(keyword)
+
+    );
+
+    show(result);
+
+});
 
 });
