@@ -252,3 +252,5 @@ function copyRetail(){
     alert("คัดลอกราคา Retail แล้ว");
 
 }
+
+console.log("VERSION 3.2");
