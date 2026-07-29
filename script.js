@@ -205,6 +205,15 @@ function renderProduct(p){
                 <div class="value">${p.retail}</div>
             </div>
 
+           <div class="row">
+    <div class="label">
+        <span class="badge black">Pre-Order</span>
+    </div>
+    <div class="value">${p.preorder}</div>
+</div>
+
+</div>
+
         </div>
 
         <div class="actions">
