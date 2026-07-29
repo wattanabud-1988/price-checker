@@ -228,8 +228,6 @@ function renderProduct(p){
 
         </div>
 
-    </div>
-
     `;
 
 }
