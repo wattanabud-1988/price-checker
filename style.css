@@ -214,6 +214,17 @@ body.dark .item:hover{
     font-weight:500;
 }
 
+.badge.ecommerce {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    /* ไล่สีส้ม-ชมพู-ฟ้า ให้เข้ากับธีม Shopee/Lazada/TikTok */
+    background: linear-gradient(135deg, #f97316, #ec4899, #3b82f6);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+}
+
 .value{
   font-size:18px;
   font-weight:600;
