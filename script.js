@@ -132,15 +132,15 @@ loadProducts();
 // EP3.2 แสดงรายละเอียดสินค้า
 // =============================
 
-function renderProduct(p){
+function renderProduct(p) {
 
     content.innerHTML = `
 
     <div class="card">
 
         <div class="title">
-            <h2>${p.name}</h2>
-            <p>SKU : ${p.sku}</p>
+            <h2>${p.name || '-'}</h2>
+            <p>SKU : ${p.sku || '-'}</p>
         </div>
 
         <div class="group">
@@ -149,12 +149,12 @@ function renderProduct(p){
 
             <div class="row">
                 <div class="label">ทุน (บาท)</div>
-                <div class="value">${p.cost_thb}</div>
+                <div class="value text-orange">฿${p.cost_thb || '0'}</div>
             </div>
 
             <div class="row">
                 <div class="label">ทุน (หยวน)</div>
-                <div class="value">${p.cost_cny}</div>
+                <div class="value text-red">¥${p.cost_cny || '0'}</div>
             </div>
 
         </div>
@@ -167,52 +167,57 @@ function renderProduct(p){
                 <div class="label">
                     <span class="badge green">Distro</span>
                 </div>
-                <div class="value">${p.distro}</div>
+                <div class="value">${p.distro || '-'}</div>
             </div>
 
             <div class="row">
                 <div class="label">
                     <span class="badge blue">Diamond</span>
                 </div>
-                <div class="value">${p.diamond}</div>
+                <div class="value">${p.diamond || '-'}</div>
             </div>
 
             <div class="row">
                 <div class="label">
                     <span class="badge purple">Platinum</span>
                 </div>
-                <div class="value">${p.platinum}</div>
+                <div class="value">${p.platinum || '-'}</div>
             </div>
 
             <div class="row">
                 <div class="label">
                     <span class="badge gold">Gold</span>
                 </div>
-                <div class="value">${p.gold}</div>
+                <div class="value">${p.gold || '-'}</div>
             </div>
 
             <div class="row">
                 <div class="label">
                     <span class="badge orange">Dropship</span>
                 </div>
-                <div class="value">${p.dropship}</div>
+                <div class="value">${p.dropship || '-'}</div>
             </div>
 
             <div class="row">
                 <div class="label">
                     <span class="badge red">Retail</span>
                 </div>
-                <div class="value">${p.retail}</div>
+                <div class="value">${p.retail || '-'}</div>
             </div>
 
-           <div class="row">
-    <div class="label">
-        <span class="badge preorder">Pre-Order</span>
-    </div>
-    <div class="value">${p.preorder}</div>
-</div>
+            <div class="row">
+                <div class="label">
+                    <span class="badge preorder">Pre-Order</span>
+                </div>
+                <div class="value">${p.preorder || '-'}</div>
+            </div>
 
-</div>
+            <div class="row">
+                <div class="label">
+                    <span class="badge ecommerce">Shopee/Lazada/TikTok</span>
+                </div>
+                <div class="value">${p['Shopee , Lazada ,Tiktok'] || '-'}</div>
+            </div>
 
         </div>
 
@@ -228,6 +233,7 @@ function renderProduct(p){
 
         </div>
 
+    </div>
     `;
 
 }
