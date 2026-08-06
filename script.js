@@ -216,7 +216,7 @@ function renderProduct(p) {
                 <div class="label">
                     <span class="badge ecommerce">Shopee/Lazada/TikTok</span>
                 </div>
-                <div class="value">${p['Shopee , Lazada ,Tiktok'] || '-'}</div>
+                <div class="value">${p.ecommerce || '-'}</div>
             </div>
 
         </div>
