@@ -132,7 +132,6 @@ loadProducts();
 // EP3.2 แสดงรายละเอียดสินค้า
 // =============================
 
-
 function renderProduct(p) {
 
     content.innerHTML = `
