@@ -65,6 +65,12 @@ function searchProducts(keyword) {
 
     );
 
+    // ให้ SKU ที่ตรงทั้งหมดอยู่ก่อนผลค้นหาบางส่วนใน 8 รายการแรก
+    const exact = result.findIndex(item => String(item.sku).toLowerCase() === keyword);
+    if (exact > 0) {
+        result.unshift(result.splice(exact, 1)[0]);
+    }
+
     showSuggestions(result);
 
 }
@@ -132,6 +138,18 @@ loadProducts();
 // EP3.2 แสดงรายละเอียดสินค้า
 // =============================
 
+function priceRow(name, color, terms, price) {
+    return `
+        <div class="row tier">
+            <div class="label">
+                <span class="badge ${color}">${name}</span>
+                <span class="terms">${terms}</span>
+            </div>
+            <div class="value">${price === "" ? "-" : price ?? "-"}</div>
+        </div>
+    `;
+}
+
 function renderProduct(p) {
 
     content.innerHTML = `
@@ -163,40 +181,11 @@ function renderProduct(p) {
 
             <h3>ราคาขาย</h3>
 
-            <div class="row">
-                <div class="label">
-                    <span class="badge green">Distro</span>
-                </div>
-                <div class="value">${p.distro || '-'}</div>
-            </div>
-
-            <div class="row">
-                <div class="label">
-                    <span class="badge blue">Diamond</span>
-                </div>
-                <div class="value">${p.diamond || '-'}</div>
-            </div>
-
-            <div class="row">
-                <div class="label">
-                    <span class="badge purple">Platinum</span>
-                </div>
-                <div class="value">${p.platinum || '-'}</div>
-            </div>
-
-            <div class="row">
-                <div class="label">
-                    <span class="badge gold">Gold</span>
-                </div>
-                <div class="value">${p.gold || '-'}</div>
-            </div>
-
-            <div class="row">
-                <div class="label">
-                    <span class="badge orange">Dropship</span>
-                </div>
-                <div class="value">${p.dropship || '-'}</div>
-            </div>
+            ${priceRow("Dropship", "orange", "10–29 ก้อน ลด 25%", p.dropship)}
+            ${priceRow("Gold", "gold", "30–49 ก้อน ลด 30%", p.gold)}
+            ${priceRow("Platinum", "purple", "50–99 ก้อน ลด 35%", p.platinum)}
+            ${priceRow("Diamond", "blue", "100–199 ก้อน ลด 40%", p.diamond)}
+            ${priceRow("Distro", "green", "200–299 ก้อน ลด 45%", p.distro)}
 
             <div class="row">
                 <div class="label">
@@ -205,12 +194,8 @@ function renderProduct(p) {
                 <div class="value">${p.retail || '-'}</div>
             </div>
 
-            <div class="row">
-                <div class="label">
-                    <span class="badge preorder">Pre-Order</span>
-                </div>
-                <div class="value">${p.preorder || '-'}</div>
-            </div>
+            ${priceRow("Pre-order", "preorder", "200+ ก้อน จ่าย 50% ลด 50%", p.preorder_50)}
+            ${priceRow("Pre-order", "preorder", "200+ ก้อน จ่าย 100% ลด 55%", p.preorder_100)}
 
             <div class="row">
                 <div class="label">
